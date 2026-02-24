@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nusa Inspira Teknologi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --navy: #0d1f3c;
+      --navy-mid: #162848;
+      --navy-dark: #0a1628;
+      --orange: #f26522;
+      --white: #ffffff;
+      --gray-bg: #f7f8fc;
+      --gray-border: #e4e8f0;
+      --gray-text: #888fa8;
+      --text-dark: #1a2340;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: #fff;
+      background-color: #0d1f3c;
+      margin: 0;
+    }
+
+    /* ─── NAV (unchanged) ─── */
+    nav {
+      background: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px;
+      height: 56px;
+      position: sticky; top: 0; z-index: 100;
+      transition: all 0.3s ease;
+    }
+
+    nav.nav-scrolled {
+      background: rgba(10, 22, 40, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 100px;
+      padding: 8px 28px;
+      height: auto;
+      min-height: 52px;
+      max-width: 90%;
+      top: 12px;
+      margin: 0 auto;
+      left: 0;
+      right: 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    nav.nav-scrolled .logo img { max-width: 120px; }
+    nav.nav-scrolled .nav-links { gap: 20px; }
+    nav.nav-scrolled .hamburger span { background: white; }
+
+    .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--orange);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: white; font-size: 11px; letter-spacing: -0.5px;
+    }
+    .logo-text-wrap { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-text-wrap .t1 { font-size: 10px; font-weight: 700; color: white; letter-spacing: 0.5px; text-transform: uppercase; }
+    .logo-text-wrap .t2 { font-size: 8px; color: rgba(255,255,255,0.5); letter-spacing: 0.5px; text-transform: uppercase; }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.8); font-size: 13px; font-weight: 500; text-decoration: none; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a.active { color: #fff; font-weight: 700; position: relative; }
+    .nav-links a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--orange); border-radius: 2px; }
+    .mobile-menu a.active { color: #fff !important; border-left: 3px solid var(--orange); padding-left: 21px; }
+
+    .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 20px; height: 2px; background: white; display: block; border-radius: 2px; }
+
+    .mobile-menu {
+      display: none; position: fixed; top: 56px; left: 0; right: 0;
+      background: var(--navy-dark); z-index: 99; flex-direction: column; padding: 8px 0;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: rgba(255,255,255,0.8); font-size: 14px; padding: 14px 24px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    /* ─── HERO (unchanged) ─── */
+    .hero {
+      background: linear-gradient(180deg, #0d1f3c 0%, #162848 40%, #1c3362 70%, #4a6fa5 88%, #b8cce4 96%, #ffffff 100%);
+      padding: 56px 24px 0;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 5vw, 30px);
+      font-weight: 800;
+      color: white;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .hero .subtitle {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 28px;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      background: var(--orange);
+      border-radius: 100px;
+      padding: 9px 9px 9px 20px;
+      gap: 10px;
+      text-decoration: none;
+      margin-bottom: 44px;
+    }
+    .hero-btn span { color: white; font-size: 13px; font-weight: 600; }
+    .hero-btn .arr {
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-btn .arr svg { width: 13px; height: 13px; }
+    .hero-devices { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 210px; max-width: 560px; margin: 0 auto; }
+    .dev-phone {
+      width: 82px; height: 155px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      position: absolute;
+      left: 24px;
+      bottom: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .dev-phone::before {
+      content: '';
+      display: block;
+      width: 24px; height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+      margin: 10px auto 0;
+    }
+    .dev-main {
+      width: 240px; height: 185px;
+      border: 1.5px solid rgba(255,255,255,0.24);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.09);
+      position: relative; z-index: 2;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .dev-main-bar {
+      height: 28px;
+      background: rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; padding: 0 10px; gap: 5px; flex-shrink: 0;
+    }
+    .dev-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+    .dev-main-body { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .dbar { height: 7px; border-radius: 4px; background: rgba(255,255,255,0.14); }
+    .dbar.o { background: rgba(242,101,34,0.5); }
+    .dbar.s60 { width: 60%; }
+    .dbar.s75 { width: 75%; }
+    .dbar.s45 { width: 45%; }
+    .dev-right {
+      position: absolute;
+      right: 16px; bottom: 22px;
+      display: flex; flex-direction: column; gap: 9px;
+      z-index: 1;
+    }
+    .dev-rcard {
+      width: 94px; height: 28px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* ─── ABOUT (unchanged) ─── */
+    .about { padding: 32px 20px 36px; background: white; }
+    .about-card {
+      border: 1px solid var(--gray-border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 26px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .about-logo { flex-shrink: 0; }
+    .about-text p {
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: #575f78;
+      font-weight: 400;
+      text-align: justify;
+    }
+    .about-text strong { color: var(--orange); font-weight: 700; }
+
+    /* ─── SERVICES (adjusted cards) ─── */
+    .services { padding: 36px 20px 50px; background: white; }
+    .services-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: flex;
+      border: 1px solid var(--gray-border);
+      border-radius: 7px;
+      overflow: hidden;
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+    .tab-btn {
+      flex: 1; padding: 10px 6px;
+      font-size: 12.5px; font-weight: 500;
+      color: #888fa8; background: white;
+      border: none; border-right: 1px solid var(--gray-border);
+      cursor: pointer; font-family: inherit; transition: all 0.18s;
+    }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active { color: var(--text-dark); font-weight: 700; background: #fafbfd; }
+
+    .tab-panel { display: none; max-width: 880px; margin: 0 auto; }
+    .tab-panel.active { display: block; }
+
+    .panel-title { font-size: 22px; font-weight: 800; color: var(--orange); margin-bottom: 2px; }
+    .panel-sub { font-size: 13px; color: #444; font-weight: 500; margin-bottom: 8px; }
+    .panel-desc { font-size: 13px; color: #555; line-height: 1.65; margin-bottom: 20px; max-width: 600px; }
+
+    .cards-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .svc-card {
+      border: 1px solid var(--gray-border);
+      border-radius: 10px;
+      padding: 14px 14px 36px;
+      background: white;
+      position: relative;
+      transition: box-shadow 0.2s;
+      cursor: pointer;
+      min-height: 110px;
+    }
+    .svc-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.07); }
+    .svc-card .ci { margin-bottom: 10px; }
+    .svc-card .ci svg { width: 20px; height: 20px; color: #444; }
+    .svc-card h4 { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+    .svc-card p { font-size: 11.5px; color: var(--gray-text); line-height: 1.55; }
+    .svc-card .ca {
+      position: absolute; bottom: 12px; right: 12px;
+      width: 22px; height: 22px;
+      border: 1px solid var(--gray-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .svc-card .ca svg { width: 10px; height: 10px; }
+
+    .learn-more-wrap { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .lm-btn {
+      display: inline-flex; align-items: center;
+      background: var(--orange); border-radius: 100px;
+      padding: 10px 10px 10px 18px; gap: 10px;
+      border: none; cursor: pointer; font-family: inherit;
+    }
+    .lm-btn span { color: white; font-size: 13px; font-weight: 600; }
+    .lm-btn .arr {
+      width: 26px; height: 26px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lm-btn .arr svg { width: 11px; height: 11px; }
+
+    /* ─── CONTACT MAP (unchanged) ─── */
+    .contact-wrap { position: relative; height: 310px; overflow: hidden; }
+    .contact-wrap iframe { width: 100%; height: 100%; border: none; }
+    .contact-card {
+      position: absolute; top: 22px; right: 22px;
+      background: white; border-radius: 10px;
+      padding: 14px 16px; max-width: 210px;
+      box-shadow: 0 4px 22px rgba(0,0,0,0.13);
+    }
+    .cc-label { font-size: 8px; font-weight: 700; color: var(--orange); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 7px; }
+    .contact-card h4 { font-size: 13px; font-weight: 800; color: var(--text-dark); line-height: 1.35; margin-bottom: 12px; }
+    .cc-row { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 7px; }
+    .cc-row svg { width: 12px; height: 12px; color: var(--orange); margin-top: 1px; flex-shrink: 0; }
+    .cc-row span { font-size: 10.5px; color: #666; line-height: 1.4; }
+
+    /* ─── MODAL STYLES (new) ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 28px 24px;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: var(--gray-bg);
+      border: none;
+      border-radius: 50%;
+      width: 32px; height: 32px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #666;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: 0.2s;
+    }
+    .modal-close:hover { background: #e0e4f0; }
+    .modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--orange);
+      margin-bottom: 16px;
+      padding-right: 24px;
+    }
+    .modal-body {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #2d3a4a;
+    }
+    .modal-body h5 { font-size: 16px; font-weight: 700; margin: 16px 0 8px; color: var(--navy); }
+    .modal-body ul { padding-left: 20px; margin: 10px 0; }
+    .modal-body li { margin-bottom: 6px; }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-devices { height: 170px; max-width: 360px; }
+      .dev-phone { width: 66px; height: 124px; left: 10px; }
+      .dev-main { width: 180px; height: 148px; }
+      .dev-right { right: 6px; }
+      .dev-rcard { width: 72px; height: 22px; }
+      .about-card { flex-direction: column; text-align: center; gap: 14px; }
+      .cards-wrap { grid-template-columns: 1fr 1fr; }
+      nav.nav-scrolled { padding: 6px 18px; top: 8px; }
+    }
+    @media (max-width: 420px) {
+      .cards-wrap { grid-template-columns: 1fr; }
+      .tab-btn { font-size: 11px; padding: 9px 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV (unchanged) -->
+<nav>
+  <a href="#" class="logo">
+    <img src="LOGO INSPIRA/Horizontal 2 White.png" style="max-width: 150px;" alt="Nusa Inspira">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#services">Our Services</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="this.closest('.mobile-menu').classList.remove('open')">Home</a>
+  <a href="#about" onclick="this.closest('.mobile-menu').classList.remove('open')">About Us</a>
+  <a href="#services" onclick="this.closest('.mobile-menu').classList.remove('open')">Our Services</a>
+  <a href="#contact" onclick="this.closest('.mobile-menu').classList.remove('open')">Contact Us</a>
+</div>
+
+<!-- HERO (unchanged) -->
+<section id="hero" class="hero">
+  <h1>Connecting People<br>Creating Opportunities</h1>
+  <p class="subtitle">Inspiring Innovation. Empowering Digital Transformation</p>
+  <a href="#services" class="hero-btn">
+    <span>Get Started</span>
+    <div class="arr"><svg viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7 3l3.5 3.5L7 10" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </a>
+  <div class="hero-devices">
+    <div class="dev-phone"></div>
+    <div class="dev-main">
+      <div class="dev-main-bar"><div class="dev-dot"></div><div class="dev-dot"></div><div class="dev-dot"></div></div>
+      <div class="dev-main-body">
+        <div class="dbar o s60"></div><div class="dbar s75"></div><div class="dbar s45"></div><div class="dbar"></div>
+        <div class="dbar s60"></div><div class="dbar o s75"></div><div class="dbar s45"></div><div class="dbar"></div>
+      </div>
+    </div>
+    <div class="dev-right"><div class="dev-rcard"></div><div class="dev-rcard"></div><div class="dev-rcard"></div></div>
+  </div>
+</section>
+<div class="hero-fade"></div>
+
+<!-- ABOUT (unchanged) -->
+<section id="about" class="about">
+  <div class="about-card">
+    <div class="about-logo"><img src="LOGO INSPIRA/Group 1597880446.png" style="max-width: 200px;" alt="about"></div>
+    <div class="about-text"><p><strong>PT Nusa Inspira Teknologi</strong> hadir sebagai mitra strategis bagi individu dan organisasi yang ingin melangkah lebih pasti di era digital melalui pendekatan pendidikan dan teknologi yang terukur dan berdampak nyata. Kami tidak sekadar menyediakan layanan, tetapi merancang solusi berbasis edukasi yang sistematis, relevan, dan berorientasi hasil mulai dari program coding, pelatihan akademik, konsultansi, hingga pengelolaan kegiatan digital dengan kurikulum yang jelas, indikator capaian terukur, serta metode implementasi yang terstruktur. Setiap kolaborasi diawali dengan analisis kebutuhan yang mendalam, dilanjutkan perencanaan berbasis tujuan pembelajaran yang spesifik, dan diakhiri evaluasi komprehensif untuk memastikan peningkatan kompetensi yang nyata bagi individu maupun organisasi. Dengan tim berpengalaman secara akademik dan teknis, kami memadukan keilmuan, strategi, dan eksekusi dalam sistem layanan terintegrasi yang transparan, profesional, dan dapat dipertanggungjawabkan. Berlandaskan integritas dan komitmen pada kualitas, kami membangun relasi jangka panjang karena bagi kami, keberhasilan klien adalah refleksi langsung dari standar kerja kami. Bersama PT Nusa Inspira Teknologi, pendidikan dan teknologi berpadu menghadirkan transformasi digital yang aman, terarah, dan berkelanjutan.</p></div>
+  </div>
+</section>
+
+<!-- SERVICES (updated with proper cards and descriptions) -->
+<section id="services" class="services">
+  <h2 class="services-title">Our Services</h2>
+
+  <div class="tabs">
+    <button class="tab-btn" onclick="switchTab('tech',this)">Tech Education</button>
+    <button class="tab-btn active" onclick="switchTab('it',this)">IT Consultant</button>
+    <button class="tab-btn" onclick="switchTab('event',this)">Digital Event Management</button>
+  </div>
+
+  <!-- TECH EDUCATION panel (2 cards) -->
+  <div class="tab-panel" id="tab-tech">
+    <p class="panel-title">Tech Education</p>
+    <p class="panel-sub">Pendidikan Teknologi untuk Segala Usia</p>
+    <p class="panel-desc">Program terstruktur yang membangun kompetensi digital dari dasar hingga mahir.</p>
+    <div class="cards-wrap">
+      <!-- Coding Kids card (detailed description from document) -->
+      <div class="svc-card" data-title="Coding for Kids" data-detail="codingKidsDetail">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <h4>Coding for Kids</h4>
+        <p>Literasi digital, logika berpikir, kreativitas untuk usia 7–12 tahun. Tersedia tiga level: Explorer, Builder, Thinker.</p>
+        <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <!-- Certified Course card (new) -->
+      <div class="svc-card" data-title="Certified Course" data-detail="certifiedDetail">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 14v2a7 7 0 0 0 14 0v-2"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/></svg></div>
+        <h4>Certified Course</h4>
+        <p>Kursus dengan sertifikasi resmi: Python, Microsoft, Google, dan persiapan karier digital.</p>
+        <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="learn-more-wrap">
+      <button class="lm-btn"><span>Learn More</span><div class="arr"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M5.5 2l3.5 3.5L5.5 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button>
+    </div>
+  </div>
+
+  <!-- IT CONSULTANT panel (3 cards) -->
+  <div class="tab-panel active" id="tab-it">
+    <p class="panel-title">IT Consultant</p>
+    <p class="panel-sub">Konsultan Teknologi</p>
+    <p class="panel-desc">Solusi IT strategis untuk efisiensi dan transformasi bisnis Anda.</p>
+    <div class="cards-wrap">
+      <div class="svc-card" data-title="IT Infrastructure" data-detail="it1Detail">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h4>IT Infrastructure</h4>
+        <p>Perancangan jaringan, cloud, dan pusat data yang scalable dan aman.</p>
+        <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="svc-card" data-title="Digital Transformation" data-detail="it2Detail">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></div>
+        <h4>Digital Transformation</h4>
+        <p>Pendampingan transformasi digital, otomatisasi proses, dan integrasi sistem.</p>
+        <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="svc-card" data-title="Cybersecurity Advisory" data-detail="it3Detail">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h4>Cybersecurity Advisory</h4>
+        <p>Audit keamanan, kepatuhan, dan strategi perlindungan data perusahaan.</p>
+        <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="learn-more-wrap">
+      <button class="lm-btn"><span>Learn More</span><div class="arr"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M5.5 2l3.5 3.5L5.5 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button>
+    </div>
+  </div>
+
+  <!-- DIGITAL EVENT MANAGEMENT panel (3 cards) -->
+  <div class="tab-panel" id="tab-event">
+    <p class="panel-title">Digital Event Management</p>
+    <p class="panel-sub">Manajemen Acara Digital</p>
+    <p class="panel-desc">Konsep, produksi, dan pelaksanaan acara hybrid maupun virtual.</p>
+    <div class="cards-wrap">
+      <div class="svc-card" data-title="Virtual Event Production" data-detail="event1Detail">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/></svg></div>
+        <h4>Virtual Event Production</h4>
+        <p>Produksi webinar, konferensi virtual, dan livestreaming interaktif.</p>
+        <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="svc-card" data-title="Hybrid Event Solutions" data-detail="event2Detail">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M12 22V12"/></svg></div>
+        <h4>Hybrid Event Solutions</h4>
+        <p>Penggabungan acara luring dan daring dengan teknologi interaktif.</p>
+        <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="svc-card" data-title="Event Marketing & Promotion" data-detail="event3Detail">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <h4>Event Marketing & Promotion</h4>
+        <p>Strategi promosi digital, pendaftaran, dan analitik peserta.</p>
+        <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="learn-more-wrap">
+      <button class="lm-btn"><span>Learn More</span><div class="arr"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M5.5 2l3.5 3.5L5.5 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / MAP (unchanged) -->
+<section id="contact" class="contact-wrap">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3740.5887460916274!2d106.75114505957072!3d-6.156098366967744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f7c105468173%3A0xf77ce22697e61bc4!2sTelkom%20University%20Jakarta%20-%20Kampus%201!5e0!3m2!1sid!2sid!4v1771809410720!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div class="contact-card">
+    <div class="cc-label">Contact Us</div>
+    <h4>Get Free Professional Consultation</h4>
+    <div class="cc-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>---</span></div>
+    <div class="cc-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.33 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>---</span></div>
+  </div>
+</section>
+
+<!-- MODAL (new) -->
+<div class="modal-overlay" id="serviceModal">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  // Mobile menu toggle
+  document.getElementById('hamburger').addEventListener('click', function () {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  // Tab switching
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+  
+  // Smooth scroll with nav offset
+  document.querySelectorAll('a[href^="#"], .mobile-menu a').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const navHeight = document.querySelector('nav').offsetHeight;
+      const top = target.getBoundingClientRect().top + window.scrollY - navHeight;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  const mobileAnchors = document.querySelectorAll('.mobile-menu a');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+        mobileAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s => navObserver.observe(s));
+
+  // Scroll toggles floating navbar
+  function updateNavOnScroll() {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 15) nav.classList.add('nav-scrolled');
+    else nav.classList.remove('nav-scrolled');
+  }
+  window.addEventListener('scroll', updateNavOnScroll);
+  window.addEventListener('load', updateNavOnScroll);
+
+  // ---------- MODAL LOGIC ----------
+  const modal = document.getElementById('serviceModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const closeBtn = document.getElementById('modalClose');
+
+  // Detailed descriptions (rich text)
+  const details = {
+    codingKidsDetail: `
+      <h5>Divisi Coding for Kids (Khusus SD)</h5>
+      <p><strong>Fokus:</strong> Literasi Digital, Logika Berpikir, dan Kreativitas Anak Usia 7–12 Tahun.</p>
+      <p>Program dirancang khusus untuk anak Sekolah Dasar dengan pendekatan aman, menyenangkan, dan bertahap. Menekankan <em>computational thinking</em>, kreativitas, dan kepercayaan diri melalui proyek.</p>
+      <h5>🔹 Level Explorer (Kelas 1–2)</h5>
+      <p>Pengenalan logika melalui aktivitas visual dan permainan: sequence, sebab-akibat, block coding drag-and-drop. Output: animasi & cerita interaktif.</p>
+      <h5>🔹 Level Builder (Kelas 3–4)</h5>
+      <p>Konsep logika terstruktur: loop, kondisi sederhana (if-then), variabel dasar. Proyek: game sederhana, kuis interaktif, simulasi ringan.</p>
+      <h5>🔹 Level Thinker (Kelas 5–6)</h5>
+      <p>Transisi ke text-based ringan (Python storytelling). Proyek: game edukasi, kalkulator, simulasi logika.</p>
+      <p><em>Program inti & wajib untuk fondasi robotik, game, dan desain.</em></p>
+      <h5>🤖 Robotics & STEM Explorer</h5>
+      <p><strong>Robotics Play & Logic</strong> (Kelas 2–4): perakitan modular, input-process-output, block coding.<br>
+      <strong>Robotics Logic & Control</strong> (Kelas 4–6): sensor sederhana, kondisi jika-maka, robot menghindar / follow line.<br>
+      <strong>Advanced Lab</strong> (opsional): holiday camp, tantangan tim.</p>
+      <h5>🎮 Creative Game Studio</h5>
+      <p><strong>Game Storytelling</strong> (Kelas 2–3): karakter & alur cerita.<br>
+      <strong>Game Logic & Interaction</strong> (Kelas 4–5): skor, level, aturan main.<br>
+      <strong>Game Project Showcase</strong> (Kelas 6): portofolio game mini.</p>
+      <h5>🎨 Digital Creativity & Design (Canva)</h5>
+      <p><strong>Visual Play</strong> (Kelas 1–2): warna, bentuk, poster.<br>
+      <strong>Visual Storytelling</strong> (Kelas 3–4): presentasi kreatif, infografik.<br>
+      <strong>Young Digital Creator</strong> (Kelas 5–6): kampanye positif, etika digital.</p>
+    `,
+    certifiedDetail: `
+      <h5>Certified Technical Courses</h5>
+      <p>Program sertifikasi untuk remaja dan dewasa yang ingin membuktikan kompetensi teknologi:</p>
+      <ul>
+        <li><strong>Python Institute:</strong> PCEP, PCAP certification tracks.</li>
+        <li><strong>Microsoft Office Specialist:</strong> Excel, Word, PowerPoint.</li>
+        <li><strong>Google Digital Garage:</strong> Fundamental digital marketing.</li>
+        <li><strong>Junior Web Developer:</strong> HTML, CSS, JavaScript dasar.</li>
+      </ul>
+      <p>Setiap kursus dilengkapi ujian praktik dan portofolio proyek.</p>
+    `,
+    it1Detail: `
+      <h5>IT Infrastructure Consulting</h5>
+      <p>Layanan perencanaan dan optimalisasi infrastruktur TI perusahaan:</p>
+      <ul><li>Audit jaringan dan server</li><li>Migrasi cloud (AWS, Azure, GCP)</li><li>Desain data center hemat energi</li><li>Manajemen bandwidth dan keamanan perimeter</li></ul>
+    `,
+    it2Detail: `
+      <h5>Digital Transformation</h5>
+      <p>Panduan strategis untuk mengadopsi teknologi digital:</p>
+      <ul><li>Pemetaan proses bisnis dan otomatisasi</li><li>Integrasi ERP/CRM</li><li>Pengembangan aplikasi internal</li><li>Change management dan pelatihan SDM</li></ul>
+    `,
+    it3Detail: `
+      <h5>Cybersecurity Advisory</h5>
+      <p>Melindungi aset digital dari ancaman siber:</p>
+      <ul><li>Penetration testing & vulnerability assessment</li><li>Kepatuhan GDPR, ISO 27001</li><li>Kebijakan keamanan data dan pemulihan bencana</li><li>Awareness training untuk karyawan</li></ul>
+    `,
+    event1Detail: `
+      <h5>Virtual Event Production</h5>
+      <p>Produksi acara daring yang profesional dan interaktif:</p>
+      <ul><li>Livestream multi-kamera</li><li>Platform interaktif (Q&A, polling, networking)</li><li>Studio virtual dan grafis motion</li><li>Technical rehearsal dan dukungan real-time</li></ul>
+    `,
+    event2Detail: `
+      <h5>Hybrid Event Solutions</h5>
+      <p>Menggabungkan pengalaman fisik dan digital:</p>
+      <ul><li>Konfigurasi venue dengan streaming HD</li><li>Aplikasi mobile untuk peserta onsite & online</li><li>Pembicara jarak jauh dengan interaksi real-time</li><li>Manajemen registrasi terpadu</li></ul>
+    `,
+    event3Detail: `
+      <h5>Event Marketing & Promotion</h5>
+      <p>Meningkatkan partisipasi dan engagement acara:</p>
+      <ul><li>Strategi kampanye digital (email, sosmed, ads)</li><li>Landing page dan sistem pendaftaran</li><li>Analitik peserta dan follow-up otomatis</li><li>Sponsorship & partnership activation</li></ul>
+    `
+  };
+
+  // Open modal when any .svc-card is clicked
+  document.querySelectorAll('.svc-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+      const title = this.querySelector('h4').innerText;
+      const detailKey = this.dataset.detail; // e.g., "codingKidsDetail"
+      let bodyHTML = details[detailKey] || '<p>Detail lebih lanjut akan segera tersedia.</p>';
+      modalTitle.innerText = title;
+      modalBody.innerHTML = bodyHTML;
+      modal.style.display = 'flex';
+    });
+  });
+
+  // Close modal
+  function closeModal() {
+    modal.style.display = 'none';
+  }
+  closeBtn.addEventListener('click', closeModal);
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  // Prevent body scroll when modal open (optional)
+  modal.addEventListener('wheel', (e) => e.stopPropagation());
+</script>
+</body>
+</html>
