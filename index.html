@@ -30,7 +30,7 @@
       margin: 0;
     }
 
-    /* ─── NAV (unchanged) ─── */
+    /* ─── NAV (unchanged, added lang toggle) ─── */
     nav {
       background: var(--navy-dark);
       display: flex;
@@ -74,12 +74,31 @@
     .logo-text-wrap .t1 { font-size: 10px; font-weight: 700; color: white; letter-spacing: 0.5px; text-transform: uppercase; }
     .logo-text-wrap .t2 { font-size: 8px; color: rgba(255,255,255,0.5); letter-spacing: 0.5px; text-transform: uppercase; }
 
-    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
     .nav-links a { color: rgba(255,255,255,0.8); font-size: 13px; font-weight: 500; text-decoration: none; }
     .nav-links a:hover { color: #fff; }
     .nav-links a.active { color: #fff; font-weight: 700; position: relative; }
     .nav-links a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--orange); border-radius: 2px; }
     .mobile-menu a.active { color: #fff !important; border-left: 3px solid var(--orange); padding-left: 21px; }
+
+    /* language toggle button */
+    .lang-toggle {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 40px;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-left: 6px;
+      letter-spacing: 0.3px;
+    }
+    .lang-toggle:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+    }
 
     .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: none; border: none; padding: 4px; }
     .hamburger span { width: 20px; height: 2px; background: white; display: block; border-radius: 2px; }
@@ -91,7 +110,7 @@
     .mobile-menu.open { display: flex; }
     .mobile-menu a { color: rgba(255,255,255,0.8); font-size: 14px; padding: 14px 24px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
 
-    /* ─── HERO (unchanged) ─── */
+    /* ─── HERO ─── */
     .hero {
       background: linear-gradient(180deg, #0d1f3c 0%, #162848 40%, #1c3362 70%, #4a6fa5 88%, #b8cce4 96%, #ffffff 100%);
       padding: 56px 24px 0;
@@ -184,7 +203,7 @@
       background: rgba(255,255,255,0.08);
     }
 
-    /* ─── ABOUT (unchanged) ─── */
+    /* ─── ABOUT ─── */
     .about { padding: 32px 20px 36px; background: white; }
     .about-card {
       border: 1px solid var(--gray-border);
@@ -206,7 +225,7 @@
     }
     .about-text strong { color: var(--orange); font-weight: 700; }
 
-    /* ─── SERVICES (adjusted cards) ─── */
+    /* ─── SERVICES ─── */
     .services { padding: 36px 20px 50px; background: white; }
     .services-title {
       text-align: center;
@@ -286,7 +305,7 @@
     }
     .lm-btn .arr svg { width: 11px; height: 11px; }
 
-    /* ─── CONTACT MAP (unchanged) ─── */
+    /* ─── CONTACT MAP ─── */
     .contact-wrap { position: relative; height: 310px; overflow: hidden; }
     .contact-wrap iframe { width: 100%; height: 100%; border: none; }
     .contact-card {
@@ -301,7 +320,7 @@
     .cc-row svg { width: 12px; height: 12px; color: var(--orange); margin-top: 1px; flex-shrink: 0; }
     .cc-row span { font-size: 10.5px; color: #666; line-height: 1.4; }
 
-    /* ─── MODAL STYLES (new) ─── */
+    /* ─── MODAL STYLES ─── */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -374,34 +393,36 @@
 </head>
 <body>
 
-<!-- NAV (unchanged) -->
+<!-- NAV with language toggle -->
 <nav>
   <a href="#" class="logo">
     <img src="LOGO INSPIRA/Horizontal 2 White.png" style="max-width: 150px;" alt="Nusa Inspira">
   </a>
   <ul class="nav-links">
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#about">About Us</a></li>
-    <li><a href="#services">Our Services</a></li>
-    <li><a href="#contact">Contact Us</a></li>
+    <li><a href="#hero" data-i18n="navHome">Home</a></li>
+    <li><a href="#about" data-i18n="navAbout">About Us</a></li>
+    <li><a href="#services" data-i18n="navServices">Our Services</a></li>
+    <li><a href="#contact" data-i18n="navContact">Contact Us</a></li>
+    <li><button class="lang-toggle" id="langToggle">EN</button></li>
   </ul>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#hero" onclick="this.closest('.mobile-menu').classList.remove('open')">Home</a>
-  <a href="#about" onclick="this.closest('.mobile-menu').classList.remove('open')">About Us</a>
-  <a href="#services" onclick="this.closest('.mobile-menu').classList.remove('open')">Our Services</a>
-  <a href="#contact" onclick="this.closest('.mobile-menu').classList.remove('open')">Contact Us</a>
+  <a href="#hero" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About Us</a>
+  <a href="#services" data-i18n="navServices">Our Services</a>
+  <a href="#contact" data-i18n="navContact">Contact Us</a>
+  <!-- mobile lang toggle could be added but keep minimal: we rely on nav toggle -->
 </div>
 
-<!-- HERO (unchanged) -->
+<!-- HERO -->
 <section id="hero" class="hero">
-  <h1>Connecting People<br>Creating Opportunities</h1>
-  <p class="subtitle">Inspiring Innovation. Empowering Digital Transformation</p>
+  <h1 data-i18n="heroTitle">Connecting People<br>Creating Opportunities</h1>
+  <p class="subtitle" data-i18n="heroSubtitle">Inspiring Innovation. Empowering Digital Transformation</p>
   <a href="#services" class="hero-btn">
-    <span>Get Started</span>
+    <span data-i18n="heroBtn">Get Started</span>
     <div class="arr"><svg viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7 3l3.5 3.5L7 10" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   </a>
   <div class="hero-devices">
@@ -418,123 +439,123 @@
 </section>
 <div class="hero-fade"></div>
 
-<!-- ABOUT (unchanged) -->
+<!-- ABOUT (with id for translation) -->
 <section id="about" class="about">
   <div class="about-card">
     <div class="about-logo"><img src="LOGO INSPIRA/Group 1597880446.png" style="max-width: 200px;" alt="about"></div>
-    <div class="about-text"><p><strong>PT Nusa Inspira Teknologi</strong> hadir sebagai mitra strategis bagi individu dan organisasi yang ingin melangkah lebih pasti di era digital melalui pendekatan pendidikan dan teknologi yang terukur dan berdampak nyata. Kami tidak sekadar menyediakan layanan, tetapi merancang solusi berbasis edukasi yang sistematis, relevan, dan berorientasi hasil mulai dari program coding, pelatihan akademik, konsultansi, hingga pengelolaan kegiatan digital dengan kurikulum yang jelas, indikator capaian terukur, serta metode implementasi yang terstruktur. Setiap kolaborasi diawali dengan analisis kebutuhan yang mendalam, dilanjutkan perencanaan berbasis tujuan pembelajaran yang spesifik, dan diakhiri evaluasi komprehensif untuk memastikan peningkatan kompetensi yang nyata bagi individu maupun organisasi. Dengan tim berpengalaman secara akademik dan teknis, kami memadukan keilmuan, strategi, dan eksekusi dalam sistem layanan terintegrasi yang transparan, profesional, dan dapat dipertanggungjawabkan. Berlandaskan integritas dan komitmen pada kualitas, kami membangun relasi jangka panjang karena bagi kami, keberhasilan klien adalah refleksi langsung dari standar kerja kami. Bersama PT Nusa Inspira Teknologi, pendidikan dan teknologi berpadu menghadirkan transformasi digital yang aman, terarah, dan berkelanjutan.</p></div>
+    <div class="about-text">
+      <p id="aboutText" data-i18n="aboutContent"><strong>PT Nusa Inspira Teknologi</strong> hadir sebagai mitra strategis bagi individu dan organisasi yang ingin melangkah lebih pasti di era digital melalui pendekatan pendidikan dan teknologi yang terukur dan berdampak nyata. Kami tidak sekadar menyediakan layanan, tetapi merancang solusi berbasis edukasi yang sistematis, relevan, dan berorientasi hasil mulai dari program coding, pelatihan akademik, konsultansi, hingga pengelolaan kegiatan digital dengan kurikulum yang jelas, indikator capaian terukur, serta metode implementasi yang terstruktur. Setiap kolaborasi diawali dengan analisis kebutuhan yang mendalam, dilanjutkan perencanaan berbasis tujuan pembelajaran yang spesifik, dan diakhiri evaluasi komprehensif untuk memastikan peningkatan kompetensi yang nyata bagi individu maupun organisasi. Dengan tim berpengalaman secara akademik dan teknis, kami memadukan keilmuan, strategi, dan eksekusi dalam sistem layanan terintegrasi yang transparan, profesional, dan dapat dipertanggungjawabkan. Berlandaskan integritas dan komitmen pada kualitas, kami membangun relasi jangka panjang karena bagi kami, keberhasilan klien adalah refleksi langsung dari standar kerja kami. Bersama PT Nusa Inspira Teknologi, pendidikan dan teknologi berpadu menghadirkan transformasi digital yang aman, terarah, dan berkelanjutan.</p>
+    </div>
   </div>
 </section>
 
-<!-- SERVICES (updated with proper cards and descriptions) -->
+<!-- SERVICES -->
 <section id="services" class="services">
-  <h2 class="services-title">Our Services</h2>
+  <h2 class="services-title" data-i18n="servicesTitle">Our Services</h2>
 
   <div class="tabs">
-    <button class="tab-btn" onclick="switchTab('tech',this)">Tech Education</button>
-    <button class="tab-btn active" onclick="switchTab('it',this)">IT Consultant</button>
-    <button class="tab-btn" onclick="switchTab('event',this)">Digital Event Management</button>
+    <button class="tab-btn" onclick="switchTab('tech',this)" data-i18n="tabTech">Tech Education</button>
+    <button class="tab-btn active" onclick="switchTab('it',this)" data-i18n="tabIT">IT Consultant</button>
+    <button class="tab-btn" onclick="switchTab('event',this)" data-i18n="tabEvent">Digital Event Management</button>
   </div>
 
-  <!-- TECH EDUCATION panel (2 cards) -->
+  <!-- TECH EDUCATION panel -->
   <div class="tab-panel" id="tab-tech">
-    <p class="panel-title">Tech Education</p>
-    <p class="panel-sub">Pendidikan Teknologi untuk Segala Usia</p>
-    <p class="panel-desc">Program terstruktur yang membangun kompetensi digital dari dasar hingga mahir.</p>
+    <p class="panel-title" data-i18n="techPanelTitle">Tech Education</p>
+    <p class="panel-sub" data-i18n="techPanelSub">Pendidikan Teknologi untuk Segala Usia</p>
+    <p class="panel-desc" data-i18n="techPanelDesc">Program terstruktur yang membangun kompetensi digital dari dasar hingga mahir.</p>
     <div class="cards-wrap">
-      <!-- Coding Kids card (detailed description from document) -->
-      <div class="svc-card" data-title="Coding for Kids" data-detail="codingKidsDetail">
+      <div class="svc-card" data-title="Coding for Kids" data-detail="codingKids">
         <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-        <h4>Coding for Kids</h4>
-        <p>Literasi digital, logika berpikir, kreativitas untuk usia 7–12 tahun. Tersedia tiga level: Explorer, Builder, Thinker.</p>
+        <h4 data-i18n="codingKidsTitle">Coding for Kids</h4>
+        <p data-i18n="codingKidsBrief">Literasi digital, logika berpikir, kreativitas untuk usia 7–12 tahun. Tersedia tiga level: Explorer, Builder, Thinker.</p>
         <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
-      <!-- Certified Course card (new) -->
-      <div class="svc-card" data-title="Certified Course" data-detail="certifiedDetail">
+      <div class="svc-card" data-title="Certified Course" data-detail="certified">
         <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 14v2a7 7 0 0 0 14 0v-2"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/></svg></div>
-        <h4>Certified Course</h4>
-        <p>Kursus dengan sertifikasi resmi: Python, Microsoft, Google, dan persiapan karier digital.</p>
+        <h4 data-i18n="certifiedTitle">Certified Course</h4>
+        <p data-i18n="certifiedBrief">Kursus dengan sertifikasi resmi: Python, Microsoft, Google, dan persiapan karier digital.</p>
         <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
     </div>
     <div class="learn-more-wrap">
-      <button class="lm-btn"><span>Learn More</span><div class="arr"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M5.5 2l3.5 3.5L5.5 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button>
+      <button class="lm-btn"><span data-i18n="learnMore">Learn More</span><div class="arr"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M5.5 2l3.5 3.5L5.5 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button>
     </div>
   </div>
 
-  <!-- IT CONSULTANT panel (3 cards) -->
+  <!-- IT CONSULTANT panel -->
   <div class="tab-panel active" id="tab-it">
-    <p class="panel-title">IT Consultant</p>
-    <p class="panel-sub">Konsultan Teknologi</p>
-    <p class="panel-desc">Solusi IT strategis untuk efisiensi dan transformasi bisnis Anda.</p>
+    <p class="panel-title" data-i18n="itPanelTitle">IT Consultant</p>
+    <p class="panel-sub" data-i18n="itPanelSub">Konsultan Teknologi</p>
+    <p class="panel-desc" data-i18n="itPanelDesc">Solusi IT strategis untuk efisiensi dan transformasi bisnis Anda.</p>
     <div class="cards-wrap">
-      <div class="svc-card" data-title="IT Infrastructure" data-detail="it1Detail">
+      <div class="svc-card" data-title="IT Infrastructure" data-detail="it1">
         <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-        <h4>IT Infrastructure</h4>
-        <p>Perancangan jaringan, cloud, dan pusat data yang scalable dan aman.</p>
+        <h4 data-i18n="it1Title">IT Infrastructure</h4>
+        <p data-i18n="it1Brief">Perancangan jaringan, cloud, dan pusat data yang scalable dan aman.</p>
         <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
-      <div class="svc-card" data-title="Digital Transformation" data-detail="it2Detail">
+      <div class="svc-card" data-title="Digital Transformation" data-detail="it2">
         <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></div>
-        <h4>Digital Transformation</h4>
-        <p>Pendampingan transformasi digital, otomatisasi proses, dan integrasi sistem.</p>
+        <h4 data-i18n="it2Title">Digital Transformation</h4>
+        <p data-i18n="it2Brief">Pendampingan transformasi digital, otomatisasi proses, dan integrasi sistem.</p>
         <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
-      <div class="svc-card" data-title="Cybersecurity Advisory" data-detail="it3Detail">
+      <div class="svc-card" data-title="Cybersecurity Advisory" data-detail="it3">
         <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h4>Cybersecurity Advisory</h4>
-        <p>Audit keamanan, kepatuhan, dan strategi perlindungan data perusahaan.</p>
+        <h4 data-i18n="it3Title">Cybersecurity Advisory</h4>
+        <p data-i18n="it3Brief">Audit keamanan, kepatuhan, dan strategi perlindungan data perusahaan.</p>
         <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
     </div>
     <div class="learn-more-wrap">
-      <button class="lm-btn"><span>Learn More</span><div class="arr"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M5.5 2l3.5 3.5L5.5 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button>
+      <button class="lm-btn"><span data-i18n="learnMore">Learn More</span><div class="arr"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M5.5 2l3.5 3.5L5.5 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button>
     </div>
   </div>
 
-  <!-- DIGITAL EVENT MANAGEMENT panel (3 cards) -->
+  <!-- DIGITAL EVENT MANAGEMENT panel -->
   <div class="tab-panel" id="tab-event">
-    <p class="panel-title">Digital Event Management</p>
-    <p class="panel-sub">Manajemen Acara Digital</p>
-    <p class="panel-desc">Konsep, produksi, dan pelaksanaan acara hybrid maupun virtual.</p>
+    <p class="panel-title" data-i18n="eventPanelTitle">Digital Event Management</p>
+    <p class="panel-sub" data-i18n="eventPanelSub">Manajemen Acara Digital</p>
+    <p class="panel-desc" data-i18n="eventPanelDesc">Konsep, produksi, dan pelaksanaan acara hybrid maupun virtual.</p>
     <div class="cards-wrap">
-      <div class="svc-card" data-title="Virtual Event Production" data-detail="event1Detail">
+      <div class="svc-card" data-title="Virtual Event Production" data-detail="event1">
         <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/></svg></div>
-        <h4>Virtual Event Production</h4>
-        <p>Produksi webinar, konferensi virtual, dan livestreaming interaktif.</p>
+        <h4 data-i18n="event1Title">Virtual Event Production</h4>
+        <p data-i18n="event1Brief">Produksi webinar, konferensi virtual, dan livestreaming interaktif.</p>
         <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
-      <div class="svc-card" data-title="Hybrid Event Solutions" data-detail="event2Detail">
+      <div class="svc-card" data-title="Hybrid Event Solutions" data-detail="event2">
         <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M12 22V12"/></svg></div>
-        <h4>Hybrid Event Solutions</h4>
-        <p>Penggabungan acara luring dan daring dengan teknologi interaktif.</p>
+        <h4 data-i18n="event2Title">Hybrid Event Solutions</h4>
+        <p data-i18n="event2Brief">Penggabungan acara luring dan daring dengan teknologi interaktif.</p>
         <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
-      <div class="svc-card" data-title="Event Marketing & Promotion" data-detail="event3Detail">
+      <div class="svc-card" data-title="Event Marketing & Promotion" data-detail="event3">
         <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
-        <h4>Event Marketing & Promotion</h4>
-        <p>Strategi promosi digital, pendaftaran, dan analitik peserta.</p>
+        <h4 data-i18n="event3Title">Event Marketing & Promotion</h4>
+        <p data-i18n="event3Brief">Strategi promosi digital, pendaftaran, dan analitik peserta.</p>
         <div class="ca"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="#aaa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
     </div>
     <div class="learn-more-wrap">
-      <button class="lm-btn"><span>Learn More</span><div class="arr"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M5.5 2l3.5 3.5L5.5 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button>
+      <button class="lm-btn"><span data-i18n="learnMore">Learn More</span><div class="arr"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M5.5 2l3.5 3.5L5.5 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></button>
     </div>
   </div>
 </section>
 
-<!-- CONTACT / MAP (unchanged) -->
+<!-- CONTACT / MAP -->
 <section id="contact" class="contact-wrap">
   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3740.5887460916274!2d106.75114505957072!3d-6.156098366967744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f7c105468173%3A0xf77ce22697e61bc4!2sTelkom%20University%20Jakarta%20-%20Kampus%201!5e0!3m2!1sid!2sid!4v1771809410720!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   <div class="contact-card">
-    <div class="cc-label">Contact Us</div>
-    <h4>Get Free Professional Consultation</h4>
-    <div class="cc-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>---</span></div>
-    <div class="cc-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.33 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>---</span></div>
+    <div class="cc-label" data-i18n="contactLabel">Contact Us</div>
+    <h4 data-i18n="contactTitle">Get Free Professional Consultation</h4>
+    <div class="cc-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="contactAddress">---</span></div>
+    <div class="cc-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.33 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="contactPhone">---</span></div>
   </div>
 </section>
 
-<!-- MODAL (new) -->
+<!-- MODAL -->
 <div class="modal-overlay" id="serviceModal">
   <div class="modal-content">
     <button class="modal-close" id="modalClose">&times;</button>
@@ -544,20 +565,187 @@
 </div>
 
 <script>
+  // Language translations
+  const translations = {
+    en: {
+      navHome: 'Home',
+      navAbout: 'About Us',
+      navServices: 'Our Services',
+      navContact: 'Contact Us',
+      heroTitle: 'Connecting People<br>Creating Opportunities',
+      heroSubtitle: 'Inspiring Innovation. Empowering Digital Transformation',
+      heroBtn: 'Get Started',
+      aboutContent: '<strong>PT Nusa Inspira Teknologi</strong> hadir sebagai mitra strategis bagi individu dan organisasi yang ingin melangkah lebih pasti di era digital melalui pendekatan pendidikan dan teknologi yang terukur dan berdampak nyata. Kami tidak sekadar menyediakan layanan, tetapi merancang solusi berbasis edukasi yang sistematis, relevan, dan berorientasi hasil mulai dari program coding, pelatihan akademik, konsultansi, hingga pengelolaan kegiatan digital dengan kurikulum yang jelas, indikator capaian terukur, serta metode implementasi yang terstruktur. Setiap kolaborasi diawali dengan analisis kebutuhan yang mendalam, dilanjutkan perencanaan berbasis tujuan pembelajaran yang spesifik, dan diakhiri evaluasi komprehensif untuk memastikan peningkatan kompetensi yang nyata bagi individu maupun organisasi. Dengan tim berpengalaman secara akademik dan teknis, kami memadukan keilmuan, strategi, dan eksekusi dalam sistem layanan terintegrasi yang transparan, profesional, dan dapat dipertanggungjawabkan. Berlandaskan integritas dan komitmen pada kualitas, kami membangun relasi jangka panjang karena bagi kami, keberhasilan klien adalah refleksi langsung dari standar kerja kami. Bersama PT Nusa Inspira Teknologi, pendidikan dan teknologi berpadu menghadirkan transformasi digital yang aman, terarah, dan berkelanjutan.',
+      servicesTitle: 'Our Services',
+      tabTech: 'Tech Education',
+      tabIT: 'IT Consultant',
+      tabEvent: 'Digital Event Management',
+      techPanelTitle: 'Tech Education',
+      techPanelSub: 'Technology Education for All Ages',
+      techPanelDesc: 'Structured programs to build digital competence from basic to advanced.',
+      codingKidsTitle: 'Coding for Kids',
+      codingKidsBrief: 'Digital literacy, logical thinking, creativity for ages 7–12. Three levels: Explorer, Builder, Thinker.',
+      certifiedTitle: 'Certified Course',
+      certifiedBrief: 'Official certification courses: Python, Microsoft, Google, and digital career preparation.',
+      itPanelTitle: 'IT Consultant',
+      itPanelSub: 'Technology Consulting',
+      itPanelDesc: 'Strategic IT solutions for business efficiency and transformation.',
+      it1Title: 'IT Infrastructure',
+      it1Brief: 'Network, cloud, and data center design that is scalable and secure.',
+      it2Title: 'Digital Transformation',
+      it2Brief: 'Guidance in digital transformation, process automation, and system integration.',
+      it3Title: 'Cybersecurity Advisory',
+      it3Brief: 'Security audits, compliance, and corporate data protection strategies.',
+      eventPanelTitle: 'Digital Event Management',
+      eventPanelSub: 'Digital Event Management',
+      eventPanelDesc: 'Concept, production, and execution of hybrid and virtual events.',
+      event1Title: 'Virtual Event Production',
+      event1Brief: 'Production of webinars, virtual conferences, and interactive livestreams.',
+      event2Title: 'Hybrid Event Solutions',
+      event2Brief: 'Combining offline and online events with interactive technology.',
+      event3Title: 'Event Marketing & Promotion',
+      event3Brief: 'Digital promotion strategies, registration, and attendee analytics.',
+      learnMore: 'Learn More',
+      contactLabel: 'Contact Us',
+      contactTitle: 'Get Free Professional Consultation',
+      contactAddress: 'Jl. Telekomunikasi, Tangerang',
+      contactPhone: '+62 21 1234 5678',
+      // modal details (simplified, you can expand as needed)
+      codingKidsDetail: `<h5>Coding for Kids Division (Elementary)</h5><p><strong>Focus:</strong> Digital Literacy, Logical Thinking, Creativity for Ages 7–12.</p><p>Specially designed for elementary school children with a safe, fun, and gradual approach. Emphasizes computational thinking, creativity, and confidence through projects.</p><h5>🔹 Explorer Level (Grades 1–2)</h5><p>Introduction to logic through visual activities and games: sequence, cause-effect, drag-and-drop block coding. Output: animations & interactive stories.</p><h5>🔹 Builder Level (Grades 3–4)</h5><p>Structured logic concepts: loops, simple conditions (if-then), basic variables. Projects: simple games, interactive quizzes, light simulations.</p><h5>🔹 Thinker Level (Grades 5–6)</h5><p>Transition to light text-based (Python storytelling). Projects: educational games, calculator, logic simulations.</p><p><em>Core & mandatory program for robotics, game, and design foundations.</em></p><h5>🤖 Robotics & STEM Explorer</h5><p><strong>Robotics Play & Logic</strong> (Grades 2–4): modular assembly, input-process-output, block coding.<br><strong>Robotics Logic & Control</strong> (Grades 4–6): simple sensors, if-then conditions, obstacle avoidance / line following.<br><strong>Advanced Lab</strong> (optional): holiday camp, team challenges.</p><h5>🎮 Creative Game Studio</h5><p><strong>Game Storytelling</strong> (Grades 2–3): characters & storylines.<br><strong>Game Logic & Interaction</strong> (Grades 4–5): scores, levels, game rules.<br><strong>Game Project Showcase</strong> (Grade 6): mini game portfolio.</p><h5>🎨 Digital Creativity & Design (Canva)</h5><p><strong>Visual Play</strong> (Grades 1–2): colors, shapes, posters.<br><strong>Visual Storytelling</strong> (Grades 3–4): creative presentations, infographics.<br><strong>Young Digital Creator</strong> (Grades 5–6): positive campaigns, digital ethics.</p>`,
+      certifiedDetail: `<h5>Certified Technical Courses</h5><p>Certification programs for teens and adults who want to prove their technology competence:</p><ul><li><strong>Python Institute:</strong> PCEP, PCAP certification tracks.</li><li><strong>Microsoft Office Specialist:</strong> Excel, Word, PowerPoint.</li><li><strong>Google Digital Garage:</strong> Fundamental digital marketing.</li><li><strong>Junior Web Developer:</strong> Basic HTML, CSS, JavaScript.</li></ul><p>Each course includes practical exams and project portfolio.</p>`,
+      it1Detail: `<h5>IT Infrastructure Consulting</h5><p>Planning and optimization of corporate IT infrastructure:</p><ul><li>Network and server audit</li><li>Cloud migration (AWS, Azure, GCP)</li><li>Energy-efficient data center design</li><li>Bandwidth management and perimeter security</li></ul>`,
+      it2Detail: `<h5>Digital Transformation</h5><p>Strategic guidance to adopt digital technology:</p><ul><li>Business process mapping and automation</li><li>ERP/CRM integration</li><li>Internal application development</li><li>Change management and HR training</li></ul>`,
+      it3Detail: `<h5>Cybersecurity Advisory</h5><p>Protect digital assets from cyber threats:</p><ul><li>Penetration testing & vulnerability assessment</li><li>GDPR, ISO 27001 compliance</li><li>Data security policies and disaster recovery</li><li>Awareness training for employees</li></ul>`,
+      event1Detail: `<h5>Virtual Event Production</h5><p>Professional and interactive online event production:</p><ul><li>Multi-camera livestream</li><li>Interactive platform (Q&A, polling, networking)</li><li>Virtual studio and motion graphics</li><li>Technical rehearsal and real-time support</li></ul>`,
+      event2Detail: `<h5>Hybrid Event Solutions</h5><p>Combining physical and digital experiences:</p><ul><li>Venue setup with HD streaming</li><li>Mobile app for on-site & online attendees</li><li>Remote speakers with real-time interaction</li><li>Unified registration management</li></ul>`,
+      event3Detail: `<h5>Event Marketing & Promotion</h5><p>Increase attendance and engagement:</p><ul><li>Digital campaign strategy (email, social, ads)</li><li>Landing page and registration system</li><li>Attendee analytics and automated follow-up</li><li>Sponsorship & partnership activation</li></ul>`
+    },
+    id: {
+      navHome: 'Beranda',
+      navAbout: 'Tentang Kami',
+      navServices: 'Layanan',
+      navContact: 'Kontak',
+      heroTitle: 'Menghubungkan Insan<br>Menciptakan Peluang',
+      heroSubtitle: 'Menginspirasi Inovasi. Memberdayakan Transformasi Digital',
+      heroBtn: 'Mulai',
+      aboutContent: '<strong>PT Nusa Inspira Teknologi</strong> hadir sebagai mitra strategis bagi individu dan organisasi yang ingin melangkah lebih pasti di era digital melalui pendekatan pendidikan dan teknologi yang terukur dan berdampak nyata. Kami tidak sekadar menyediakan layanan, tetapi merancang solusi berbasis edukasi yang sistematis, relevan, dan berorientasi hasil mulai dari program coding, pelatihan akademik, konsultansi, hingga pengelolaan kegiatan digital dengan kurikulum yang jelas, indikator capaian terukur, serta metode implementasi yang terstruktur. Setiap kolaborasi diawali dengan analisis kebutuhan yang mendalam, dilanjutkan perencanaan berbasis tujuan pembelajaran yang spesifik, dan diakhiri evaluasi komprehensif untuk memastikan peningkatan kompetensi yang nyata bagi individu maupun organisasi. Dengan tim berpengalaman secara akademik dan teknis, kami memadukan keilmuan, strategi, dan eksekusi dalam sistem layanan terintegrasi yang transparan, profesional, dan dapat dipertanggungjawabkan. Berlandaskan integritas dan komitmen pada kualitas, kami membangun relasi jangka panjang karena bagi kami, keberhasilan klien adalah refleksi langsung dari standar kerja kami. Bersama PT Nusa Inspira Teknologi, pendidikan dan teknologi berpadu menghadirkan transformasi digital yang aman, terarah, dan berkelanjutan.',
+      servicesTitle: 'Layanan Kami',
+      tabTech: 'Edukasi Teknologi',
+      tabIT: 'Konsultan IT',
+      tabEvent: 'Manajemen Acara Digital',
+      techPanelTitle: 'Edukasi Teknologi',
+      techPanelSub: 'Pendidikan Teknologi untuk Segala Usia',
+      techPanelDesc: 'Program terstruktur yang membangun kompetensi digital dari dasar hingga mahir.',
+      codingKidsTitle: 'Coding untuk Anak',
+      codingKidsBrief: 'Literasi digital, logika berpikir, kreativitas untuk usia 7–12 tahun. Tiga level: Explorer, Builder, Thinker.',
+      certifiedTitle: 'Kursus Bersertifikat',
+      certifiedBrief: 'Kursus dengan sertifikasi resmi: Python, Microsoft, Google, dan persiapan karier digital.',
+      itPanelTitle: 'Konsultan IT',
+      itPanelSub: 'Konsultan Teknologi',
+      itPanelDesc: 'Solusi IT strategis untuk efisiensi dan transformasi bisnis Anda.',
+      it1Title: 'Infrastruktur IT',
+      it1Brief: 'Perancangan jaringan, cloud, dan pusat data yang skalabel dan aman.',
+      it2Title: 'Transformasi Digital',
+      it2Brief: 'Pendampingan transformasi digital, otomatisasi proses, dan integrasi sistem.',
+      it3Title: 'Konsultasi Keamanan Siber',
+      it3Brief: 'Audit keamanan, kepatuhan, dan strategi perlindungan data perusahaan.',
+      eventPanelTitle: 'Manajemen Acara Digital',
+      eventPanelSub: 'Manajemen Acara Digital',
+      eventPanelDesc: 'Konsep, produksi, dan pelaksanaan acara hybrid maupun virtual.',
+      event1Title: 'Produksi Acara Virtual',
+      event1Brief: 'Produksi webinar, konferensi virtual, dan livestreaming interaktif.',
+      event2Title: 'Solusi Acara Hybrid',
+      event2Brief: 'Penggabungan acara luring dan daring dengan teknologi interaktif.',
+      event3Title: 'Pemasaran & Promosi Acara',
+      event3Brief: 'Strategi promosi digital, pendaftaran, dan analitik peserta.',
+      learnMore: 'Pelajari Lebih Lanjut',
+      contactLabel: 'Hubungi Kami',
+      contactTitle: 'Dapatkan Konsultasi Gratis',
+      contactAddress: 'Jl. Telekomunikasi, Tangerang',
+      contactPhone: '+62 21 1234 5678',
+      codingKidsDetail: `<h5>Divisi Coding for Kids (Khusus SD)</h5><p><strong>Fokus:</strong> Literasi Digital, Logika Berpikir, dan Kreativitas Anak Usia 7–12 Tahun.</p><p>Program dirancang khusus untuk anak Sekolah Dasar dengan pendekatan aman, menyenangkan, dan bertahap. Menekankan <em>computational thinking</em>, kreativitas, dan kepercayaan diri melalui proyek.</p><h5>🔹 Level Explorer (Kelas 1–2)</h5><p>Pengenalan logika melalui aktivitas visual dan permainan: sequence, sebab-akibat, block coding drag-and-drop. Output: animasi & cerita interaktif.</p><h5>🔹 Level Builder (Kelas 3–4)</h5><p>Konsep logika terstruktur: loop, kondisi sederhana (if-then), variabel dasar. Proyek: game sederhana, kuis interaktif, simulasi ringan.</p><h5>🔹 Level Thinker (Kelas 5–6)</h5><p>Transisi ke text-based ringan (Python storytelling). Proyek: game edukasi, kalkulator, simulasi logika.</p><p><em>Program inti & wajib untuk fondasi robotik, game, dan desain.</em></p><h5>🤖 Robotics & STEM Explorer</h5><p><strong>Robotics Play & Logic</strong> (Kelas 2–4): perakitan modular, input-process-output, block coding.<br><strong>Robotics Logic & Control</strong> (Kelas 4–6): sensor sederhana, kondisi jika-maka, robot menghindar / follow line.<br><strong>Advanced Lab</strong> (opsional): holiday camp, tantangan tim.</p><h5>🎮 Creative Game Studio</h5><p><strong>Game Storytelling</strong> (Kelas 2–3): karakter & alur cerita.<br><strong>Game Logic & Interaction</strong> (Kelas 4–5): skor, level, aturan main.<br><strong>Game Project Showcase</strong> (Kelas 6): portofolio game mini.</p><h5>🎨 Digital Creativity & Design (Canva)</h5><p><strong>Visual Play</strong> (Kelas 1–2): warna, bentuk, poster.<br><strong>Visual Storytelling</strong> (Kelas 3–4): presentasi kreatif, infografik.<br><strong>Young Digital Creator</strong> (Kelas 5–6): kampanye positif, etika digital.</p>`,
+      certifiedDetail: `<h5>Kursus Teknis Bersertifikat</h5><p>Program sertifikasi untuk remaja dan dewasa yang ingin membuktikan kompetensi teknologi:</p><ul><li><strong>Python Institute:</strong> Jalur sertifikasi PCEP, PCAP.</li><li><strong>Microsoft Office Specialist:</strong> Excel, Word, PowerPoint.</li><li><strong>Google Digital Garage:</strong> Fundamental pemasaran digital.</li><li><strong>Junior Web Developer:</strong> HTML, CSS, JavaScript dasar.</li></ul><p>Setiap kursus dilengkapi ujian praktik dan portofolio proyek.</p>`,
+      it1Detail: `<h5>Konsultasi Infrastruktur IT</h5><p>Perencanaan dan optimalisasi infrastruktur TI perusahaan:</p><ul><li>Audit jaringan dan server</li><li>Migrasi cloud (AWS, Azure, GCP)</li><li>Desain data center hemat energi</li><li>Manajemen bandwidth dan keamanan perimeter</li></ul>`,
+      it2Detail: `<h5>Transformasi Digital</h5><p>Panduan strategis untuk mengadopsi teknologi digital:</p><ul><li>Pemetaan proses bisnis dan otomatisasi</li><li>Integrasi ERP/CRM</li><li>Pengembangan aplikasi internal</li><li>Manajemen perubahan dan pelatihan SDM</li></ul>`,
+      it3Detail: `<h5>Konsultasi Keamanan Siber</h5><p>Melindungi aset digital dari ancaman siber:</p><ul><li>Penetration testing & vulnerability assessment</li><li>Kepatuhan GDPR, ISO 27001</li><li>Kebijakan keamanan data dan pemulihan bencana</li><li>Pelatihan kesadaran untuk karyawan</li></ul>`,
+      event1Detail: `<h5>Produksi Acara Virtual</h5><p>Produksi acara daring yang profesional dan interaktif:</p><ul><li>Livestream multi-kamera</li><li>Platform interaktif (Q&A, polling, networking)</li><li>Studio virtual dan grafis motion</li><li>Technical rehearsal dan dukungan real-time</li></ul>`,
+      event2Detail: `<h5>Solusi Acara Hybrid</h5><p>Menggabungkan pengalaman fisik dan digital:</p><ul><li>Konfigurasi venue dengan streaming HD</li><li>Aplikasi mobile untuk peserta onsite & online</li><li>Pembicara jarak jauh dengan interaksi real-time</li><li>Manajemen registrasi terpadu</li></ul>`,
+      event3Detail: `<h5>Pemasaran & Promosi Acara</h5><p>Meningkatkan partisipasi dan engagement acara:</p><ul><li>Strategi kampanye digital (email, sosmed, ads)</li><li>Landing page dan sistem pendaftaran</li><li>Analitik peserta dan follow-up otomatis</li><li>Aktivasi sponsorship & partnership</li></ul>`
+    }
+  };
+
+  let currentLang = 'en'; // default
+  const langToggle = document.getElementById('langToggle');
+
+  function updateLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key]) {
+        if (el.tagName === 'P' && el.id === 'aboutText') {
+          el.innerHTML = translations[lang][key]; // about content with HTML
+        } else if (el.tagName === 'H1' || (el.tagName === 'SPAN' && el.parentElement.classList.contains('hero-btn'))) {
+          el.innerHTML = translations[lang][key]; // allow <br>
+        } else if (el.tagName === 'BUTTON' && el.classList.contains('lang-toggle')) {
+          // skip toggle itself
+        } else {
+          el.textContent = translations[lang][key];
+        }
+      }
+    });
+    // update toggle button text
+    langToggle.textContent = lang === 'en' ? 'ID' : 'EN'; // switch to other language
+    currentLang = lang;
+  }
+
+  langToggle.addEventListener('click', () => {
+    const newLang = currentLang === 'en' ? 'id' : 'en';
+    updateLanguage(newLang);
+  });
+
+  // Modal handling with language-aware details
+  const modal = document.getElementById('serviceModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const closeBtn = document.getElementById('modalClose');
+
+  document.querySelectorAll('.svc-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+      const titleKey = this.querySelector('h4').getAttribute('data-i18n'); // e.g., codingKidsTitle
+      const detailKey = this.dataset.detail; // e.g., codingKids
+      let title = '';
+      let bodyHTML = '';
+      if (currentLang === 'en') {
+        title = translations.en[titleKey] || this.querySelector('h4').textContent;
+        bodyHTML = translations.en[detailKey + 'Detail'] || '<p>Detail not available.</p>';
+      } else {
+        title = translations.id[titleKey] || this.querySelector('h4').textContent;
+        bodyHTML = translations.id[detailKey + 'Detail'] || '<p>Detail tidak tersedia.</p>';
+      }
+      modalTitle.innerText = title;
+      modalBody.innerHTML = bodyHTML;
+      modal.style.display = 'flex';
+    });
+  });
+
+  closeBtn.addEventListener('click', () => modal.style.display = 'none');
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+
   // Mobile menu toggle
   document.getElementById('hamburger').addEventListener('click', function () {
     document.getElementById('mobileMenu').classList.toggle('open');
   });
 
   // Tab switching
-  function switchTab(id, btn) {
+  window.switchTab = function(id, btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('tab-' + id).classList.add('active');
-  }
-  
-  // Smooth scroll with nav offset
+  };
+
+  // Smooth scroll
   document.querySelectorAll('a[href^="#"], .mobile-menu a').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const href = this.getAttribute('href');
@@ -568,6 +756,8 @@
       const navHeight = document.querySelector('nav').offsetHeight;
       const top = target.getBoundingClientRect().top + window.scrollY - navHeight;
       window.scrollTo({ top, behavior: 'smooth' });
+      // close mobile menu if open
+      document.getElementById('mobileMenu').classList.remove('open');
     });
   });
 
@@ -586,7 +776,7 @@
   }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
   sections.forEach(s => navObserver.observe(s));
 
-  // Scroll toggles floating navbar
+  // Floating navbar
   function updateNavOnScroll() {
     const nav = document.querySelector('nav');
     if (window.scrollY > 15) nav.classList.add('nav-scrolled');
@@ -594,104 +784,6 @@
   }
   window.addEventListener('scroll', updateNavOnScroll);
   window.addEventListener('load', updateNavOnScroll);
-
-  // ---------- MODAL LOGIC ----------
-  const modal = document.getElementById('serviceModal');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalBody = document.getElementById('modalBody');
-  const closeBtn = document.getElementById('modalClose');
-
-  // Detailed descriptions (rich text)
-  const details = {
-    codingKidsDetail: `
-      <h5>Divisi Coding for Kids (Khusus SD)</h5>
-      <p><strong>Fokus:</strong> Literasi Digital, Logika Berpikir, dan Kreativitas Anak Usia 7–12 Tahun.</p>
-      <p>Program dirancang khusus untuk anak Sekolah Dasar dengan pendekatan aman, menyenangkan, dan bertahap. Menekankan <em>computational thinking</em>, kreativitas, dan kepercayaan diri melalui proyek.</p>
-      <h5>🔹 Level Explorer (Kelas 1–2)</h5>
-      <p>Pengenalan logika melalui aktivitas visual dan permainan: sequence, sebab-akibat, block coding drag-and-drop. Output: animasi & cerita interaktif.</p>
-      <h5>🔹 Level Builder (Kelas 3–4)</h5>
-      <p>Konsep logika terstruktur: loop, kondisi sederhana (if-then), variabel dasar. Proyek: game sederhana, kuis interaktif, simulasi ringan.</p>
-      <h5>🔹 Level Thinker (Kelas 5–6)</h5>
-      <p>Transisi ke text-based ringan (Python storytelling). Proyek: game edukasi, kalkulator, simulasi logika.</p>
-      <p><em>Program inti & wajib untuk fondasi robotik, game, dan desain.</em></p>
-      <h5>🤖 Robotics & STEM Explorer</h5>
-      <p><strong>Robotics Play & Logic</strong> (Kelas 2–4): perakitan modular, input-process-output, block coding.<br>
-      <strong>Robotics Logic & Control</strong> (Kelas 4–6): sensor sederhana, kondisi jika-maka, robot menghindar / follow line.<br>
-      <strong>Advanced Lab</strong> (opsional): holiday camp, tantangan tim.</p>
-      <h5>🎮 Creative Game Studio</h5>
-      <p><strong>Game Storytelling</strong> (Kelas 2–3): karakter & alur cerita.<br>
-      <strong>Game Logic & Interaction</strong> (Kelas 4–5): skor, level, aturan main.<br>
-      <strong>Game Project Showcase</strong> (Kelas 6): portofolio game mini.</p>
-      <h5>🎨 Digital Creativity & Design (Canva)</h5>
-      <p><strong>Visual Play</strong> (Kelas 1–2): warna, bentuk, poster.<br>
-      <strong>Visual Storytelling</strong> (Kelas 3–4): presentasi kreatif, infografik.<br>
-      <strong>Young Digital Creator</strong> (Kelas 5–6): kampanye positif, etika digital.</p>
-    `,
-    certifiedDetail: `
-      <h5>Certified Technical Courses</h5>
-      <p>Program sertifikasi untuk remaja dan dewasa yang ingin membuktikan kompetensi teknologi:</p>
-      <ul>
-        <li><strong>Python Institute:</strong> PCEP, PCAP certification tracks.</li>
-        <li><strong>Microsoft Office Specialist:</strong> Excel, Word, PowerPoint.</li>
-        <li><strong>Google Digital Garage:</strong> Fundamental digital marketing.</li>
-        <li><strong>Junior Web Developer:</strong> HTML, CSS, JavaScript dasar.</li>
-      </ul>
-      <p>Setiap kursus dilengkapi ujian praktik dan portofolio proyek.</p>
-    `,
-    it1Detail: `
-      <h5>IT Infrastructure Consulting</h5>
-      <p>Layanan perencanaan dan optimalisasi infrastruktur TI perusahaan:</p>
-      <ul><li>Audit jaringan dan server</li><li>Migrasi cloud (AWS, Azure, GCP)</li><li>Desain data center hemat energi</li><li>Manajemen bandwidth dan keamanan perimeter</li></ul>
-    `,
-    it2Detail: `
-      <h5>Digital Transformation</h5>
-      <p>Panduan strategis untuk mengadopsi teknologi digital:</p>
-      <ul><li>Pemetaan proses bisnis dan otomatisasi</li><li>Integrasi ERP/CRM</li><li>Pengembangan aplikasi internal</li><li>Change management dan pelatihan SDM</li></ul>
-    `,
-    it3Detail: `
-      <h5>Cybersecurity Advisory</h5>
-      <p>Melindungi aset digital dari ancaman siber:</p>
-      <ul><li>Penetration testing & vulnerability assessment</li><li>Kepatuhan GDPR, ISO 27001</li><li>Kebijakan keamanan data dan pemulihan bencana</li><li>Awareness training untuk karyawan</li></ul>
-    `,
-    event1Detail: `
-      <h5>Virtual Event Production</h5>
-      <p>Produksi acara daring yang profesional dan interaktif:</p>
-      <ul><li>Livestream multi-kamera</li><li>Platform interaktif (Q&A, polling, networking)</li><li>Studio virtual dan grafis motion</li><li>Technical rehearsal dan dukungan real-time</li></ul>
-    `,
-    event2Detail: `
-      <h5>Hybrid Event Solutions</h5>
-      <p>Menggabungkan pengalaman fisik dan digital:</p>
-      <ul><li>Konfigurasi venue dengan streaming HD</li><li>Aplikasi mobile untuk peserta onsite & online</li><li>Pembicara jarak jauh dengan interaksi real-time</li><li>Manajemen registrasi terpadu</li></ul>
-    `,
-    event3Detail: `
-      <h5>Event Marketing & Promotion</h5>
-      <p>Meningkatkan partisipasi dan engagement acara:</p>
-      <ul><li>Strategi kampanye digital (email, sosmed, ads)</li><li>Landing page dan sistem pendaftaran</li><li>Analitik peserta dan follow-up otomatis</li><li>Sponsorship & partnership activation</li></ul>
-    `
-  };
-
-  // Open modal when any .svc-card is clicked
-  document.querySelectorAll('.svc-card').forEach(card => {
-    card.addEventListener('click', function(e) {
-      const title = this.querySelector('h4').innerText;
-      const detailKey = this.dataset.detail; // e.g., "codingKidsDetail"
-      let bodyHTML = details[detailKey] || '<p>Detail lebih lanjut akan segera tersedia.</p>';
-      modalTitle.innerText = title;
-      modalBody.innerHTML = bodyHTML;
-      modal.style.display = 'flex';
-    });
-  });
-
-  // Close modal
-  function closeModal() {
-    modal.style.display = 'none';
-  }
-  closeBtn.addEventListener('click', closeModal);
-  window.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-  // Prevent body scroll when modal open (optional)
-  modal.addEventListener('wheel', (e) => e.stopPropagation());
 </script>
 </body>
 </html>
